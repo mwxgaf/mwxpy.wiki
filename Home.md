@@ -10,8 +10,9 @@ _**In the name of Allah**_
 
 #### Usage Example
 
-`import mwx`
-`mwx.rwjson('folder/file.json',{'name':'Amirreza','age':16})`
+`import mwxpy`
+
+`mwxpy.rwjson('folder/file.json',{'name':'Amirreza','age':16})`
 
 #### Documentation
 
