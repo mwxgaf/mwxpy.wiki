@@ -133,3 +133,21 @@ extentions = {
 They are in this way: {"type1":[".extention1","extention2"],"type2": ...
 
 Other types: file(for unsupported file types) folder(for folders) drive(for drives) link(for links) unknown(for unknowns)
+
+_function_ **cprint(color,text)**
+
+This function prints the ```text``` painted with ```color``` in command line
+
+_variable_ **color**
+
+It is the color of text that you want to print in terminal.
+
+Must be ```str``` if not it will raise a ```TypeError```.
+
+Must be one of following items if not it will raise a ```ValueError```: ```RED``` ```CYAN``` ```BLUE``` ```YELLOW``` ```MAGENTA``` ```WHITE``` ```GREEN```
+
+_variable_ **text**
+
+It is the text that you want to print in terminal.
+
+i.e: ```mwxpy.cprint('GREEN','In the name of Allah')``` will print a Green ```In the name of Allah``` in terminal.
