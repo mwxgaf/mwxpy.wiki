@@ -34,7 +34,7 @@ Must be `None` or `Flase` if you want to read the JSON file; so don't do any thi
 
 Must be a `dict` if you want to write data in target JSON file if not(if it's not `dict` or 'None') it will raise a `TypeError`
 
-_function_ **browse(path)** :
+_function_ **browse(path,show_hidden_files = False)** :
 
 A very good file explorer
 
@@ -49,6 +49,12 @@ Path of target directory.(relative or absolute)
 Must be string
 
 Must be path of a directory if not it will raise a `ValueError`.
+
+_variable_ **show_hidden_files** :
+
+If `True` the result will include Unix hidden file(starting with `.`) and if not result won't include.
+
+It is `False` by default
 
 **Supported file types:**
 
