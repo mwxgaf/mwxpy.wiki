@@ -16,7 +16,7 @@ _**In the name of Allah**_
 
 #### Documentation
 
-Click [here](http://github.com/mwxgaf/mwxpy/wiki) to view documentation
+Click [here](http://github.com/mwxgaf/mwxpy/wiki/Documentation) to view documentation
 
 #### Other tips
 
