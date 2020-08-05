@@ -1,63 +1,99 @@
 _**In the name of Allah**_
 
-# MWXpy Documentaion
+# MWXpy Documentation
 
-#### Installtion
+#### Installation
 
 `pip install mwx`
 
-#### Functions
+## Functions
 
-_function_ **rwjson(path,content=None)** :
+_function_ **cprint ( color:_str_ , text:_anything_)**
+
+This function prints `text` colored in `color` in command line
+
+`color` must be one of these (case insensitive): `red` :red_circle:  or `green` :green_circle:  or `yellow` :yellow_circle:  or `blue` :large_blue_circle: or `white` :white_circle:  or `cyan` :cyclone:  or `magenta` :purple_circle:  
+
+`text` can be anything.It is the text which will be colored and printed to terminal (command line)
+
+NOTE: `color` is case insensitive so `red`,`RED`,`Red`,`ReD`,`REd`,`rED`,`reD` and `rEd` are same :smile:
+
+**Example:**
+
+```python
+from mwxpy import cprint
+cprint('green','In the name of Allah')
+```
+
+It will print a green `In the name of Allah`
+
+**Errors:**
+* `TypeError` if `color` is not `str`(String)
+* `ValueError` if `color` is not in the colors list
+
+***
+
+_function_ **rwjson ( path:_str_ , content:_dict-Optional_=`None` )** :
 
 A simple tool for reading & writing JSON files in a very easy way!
 
-Returns a dict including data of targeted JSON file if `content` = `None` or `False`.
+`path` : relative or absolute path to the target JSON file
 
-Writes content(If it is a dict) into the targeted JSON file.
+Returns a `dict` including data of targeted JSON file if `content` = `None` (By default it is `None`)
 
-_variable_ **path** :
+Writes `content`(If it is a `dict`) into the targeted JSON file.
 
-The path of JSON file.(relative or absolute)
+**Example:**
 
-Must be string.
+```python
+import mwxpy
+data = {'name':'Amirreza','age':16}
+mwxpy.rwjson('test.json',data)
+```
 
-Must be address of a file if not it will raise a `FileNotFoundError`.
+It will write `data` to `test.json`
 
-Must end with `.json` if not it will raise a `ValueError`.
+```python
+from mwxpy import rwjson
+data = rwjson('test.json')
+print(data)
+```
 
-_variable_ **content** :
+It will print the whole thing in `test.json` in format of a python `dict`
 
-Data that you want to write in JSON file
+   
+**Errors**:
 
-Must be `None` or `Flase` if you want to read the JSON file; so don't do any thing with that if you want to read the JSON file (i.e: `mwx.rwjson('path/to/file.json')`)
+* `ValueError` if filename does not end with `.json`
 
-Must be a `dict` if you want to write data in target JSON file if not(if it's not `dict` or 'None') it will raise a `TypeError`
+* `FileNotFoundError` if `path` is not a file
 
-_function_ **browse(path,show_hidden_files = False)** :
+* `TypeError` if `content` is not `dict` or `None`
 
-A very good file explorer
+***
+
+_function_ **browse ( path:_str_ , show_hidden_files:_bool-Optional_=`False`)** :
+
+A nice simple file explorer
 
 Returns the information of files that exist in target directory in this way(i.e):
 
+```python
 {'drives': [], 'folders': [{'name':'test1','type':'folder'},{'name':'test2','type':'folder'}], 'files': [{'name':'test.py','type':'python'}], 'links': [], 'unknowns': []}
+```
+`path`: relative or absolute path of target directory
 
-_variable_ **path** :
+If `show_hidden_files` is `True` the result will include Unix hidden file(starting with `.`) and if not result won't include.(By default it is `Flase`)
 
-Path of target directory.(relative or absolute)
+**Supported types & extentions:**
 
-Must be string
+They are in this way: 
+```json
+{"type1":[".extention1",".extention2"],"type2": ...
+```
+:
 
-Must be path of a directory if not it will raise a `ValueError`.
-
-_variable_ **show_hidden_files** :
-
-If `True` the result will include Unix hidden file(starting with `.`) and if not result won't include.
-
-It is `False` by default
-
-**Supported file types:**
-
+```json
 extentions = {
                 "css": [
                     ".css",
@@ -135,25 +171,23 @@ extentions = {
                     ".sh"
                 ]
             }
+```
 
-They are in this way: {"type1":[".extention1","extention2"],"type2": ...
+Other types: `file`(for unsupported file types) `folder`(for folders) `drive`(for drives) `link`(for links) `unknown`(for unknowns)
 
-Other types: file(for unsupported file types) folder(for folders) drive(for drives) link(for links) unknown(for unknowns)
+**Example:**
 
-_function_ **cprint(color,text)**
+```python
+from mwxpy import browse
+print(browse('folder1/folder2'))
+```
+```python
+import mwxpy
+content = mwxpy.browse('/tmp/sub/test',True)
+```
 
-This function prints the ```text``` painted with ```color``` in command line
+The second one will include hidden files too
 
-_variable_ **color**
+**Errors:**
 
-It is the color of text that you want to print in terminal.
-
-Must be ```str``` if not it will raise a ```TypeError```.
-
-Must be one of following items if not it will raise a ```ValueError```: ```RED``` ```CYAN``` ```BLUE``` ```YELLOW``` ```MAGENTA``` ```WHITE``` ```GREEN```
-
-_variable_ **text**
-
-It is the text that you want to print in terminal.
-
-i.e: ```mwxpy.cprint('GREEN','In the name of Allah')``` will print a Green ```In the name of Allah``` in terminal.
+* `ValueError` if `path` is not a directory
