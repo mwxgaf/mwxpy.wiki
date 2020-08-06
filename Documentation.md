@@ -2,6 +2,12 @@ _**In the name of Allah**_
 
 # MWXpy Documentation
 
+Also there is a video for Persian users:
+
+همچنین یک ویدیو آموزشی برای کاربران فارسی زبان موجوده:
+
+[YouTube](https://www.youtube.com/watch?v=gRPDGZAxpO4) | [Aparat](https://www.aparat.com/v/1DrGC)
+
 #### Installation
 
 `pip install mwx`
