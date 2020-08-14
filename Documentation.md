@@ -72,9 +72,44 @@ It will print the whole thing in `test.json` in format of a python `dict`
 
 * `ValueError` if filename does not end with `.json`
 
-* `FileNotFoundError` if `path` is not a file
+* `FileNotFoundError` if `path` is not a file when you want to read the file (`content = None`)
 
 * `TypeError` if `content` is not `dict` or `None`
+
+***
+
+_function_ **rwfile ( path:_str_ , content:_anything-Optional_=`None` )** :
+
+A simple tool for reading & writing files in a very easy way!
+
+`path` : relative or absolute path of the target file
+
+Returns data of the targeted file if `content` = `None` (By default it is `None`)
+
+Writes `content`(If it is not `None`) into the targeted file.
+
+**Example:**
+
+```python
+import mwxpy
+data = 'Hey this is some thing! :)'
+mwxpy.rwfile('test.txt',data)
+```
+
+It will write `data` to `test.txt`
+
+```python
+from mwxpy import rwfile
+data = rwfile('test.txt')
+print(data)
+```
+
+It will print the whole thing in `test.txt`
+
+   
+**Errors**:
+
+* `FileNotFoundError` if `path` is not a file when you want to read the file (`content = None`)
 
 ***
 
