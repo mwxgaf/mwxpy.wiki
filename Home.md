@@ -6,13 +6,19 @@ _**In the name of Allah**_
 
 #### Installtion
 
-`$ pip install mwx`
+```shell
+$ pip install mwx
+```
 
 #### Usage Example
 
-`import mwxpy`
+```python
+import mwxpy
+```
 
-`mwxpy.rwjson('folder/file.json',{'name':'Amirreza','age':16})`
+```python
+mwxpy.rwjson('folder/file.json',{'name':'Amirreza','age':16})
+```
 
 #### Documentation
 
